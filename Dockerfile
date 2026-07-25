@@ -1,11 +1,9 @@
 FROM php:8.2-apache
 
 # Fix Apache MPM module conflict (disable mpm_event/mpm_worker, enable mpm_prefork)
-RUN rm -f /etc/apache2/mods-enabled/mpm_event.load /etc/apache2/mods-enabled/mpm_worker.load /etc/apache2/mods-enabled/mpm_event.conf /etc/apache2/mods-enabled/mpm_worker.conf && \
-    if [ ! -f /etc/apache2/mods-enabled/mpm_prefork.load ]; then \
-      ln -s ../mods-available/mpm_prefork.load /etc/apache2/mods-enabled/mpm_prefork.load; \
-    fi && \
-    a2enmod rewrite
+RUN bash -c 'rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.* && ln -sf ../mods-available/mpm_prefork.load /etc/apache2/mods-enabled/mpm_prefork.load && echo "MPM modules fixed"'
+
+RUN a2enmod rewrite
 
 # Install SQLite3 development libraries and PHP PDO extensions
 RUN apt-get update && apt-get install -y --no-install-recommends \
