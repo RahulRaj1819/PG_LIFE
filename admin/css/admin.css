@@ -1,0 +1,326 @@
+/* PG Life Admin Portal Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --admin-sidebar-bg: #0f172a;
+    --admin-sidebar-width: 260px;
+    --admin-accent: #0066ff;
+    --admin-accent-hover: #0052cc;
+    --text-light: #94a3b8;
+    --text-white: #f1f5f9;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --warning: #f59e0b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: #f1f5f9;
+    margin: 0;
+    color: #1e293b;
+}
+
+/* ── Sidebar ─────────────────────── */
+.admin-sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    width: var(--admin-sidebar-width);
+    background: var(--admin-sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.sidebar-brand h4 {
+    color: #fff;
+    font-weight: 700;
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.sidebar-brand span {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    display: block;
+    margin-top: 2px;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 16px 0;
+    list-style: none;
+    margin: 0;
+}
+
+.sidebar-nav li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.93rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.sidebar-nav li a:hover,
+.sidebar-nav li a.active {
+    color: #fff;
+    background: rgba(255,255,255,0.07);
+    border-left-color: var(--admin-accent);
+}
+
+.sidebar-nav li a i {
+    width: 20px;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.sidebar-footer a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.2s;
+}
+
+.sidebar-footer a:hover { color: #fff; }
+
+/* ── Main Content ─────────────────── */
+.admin-main {
+    margin-left: var(--admin-sidebar-width);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-topbar {
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0 32px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.admin-topbar h1 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0;
+    color: #1e293b;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.topbar-user .avatar {
+    width: 36px;
+    height: 36px;
+    background: var(--admin-accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+}
+
+.admin-content {
+    padding: 28px 32px;
+    flex: 1;
+}
+
+/* ── Stat Cards ─────────────────── */
+.stat-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.stat-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.stat-label { font-size: 0.82rem; color: #64748b; font-weight: 500; margin-bottom: 4px; }
+.stat-value { font-size: 1.9rem; font-weight: 700; line-height: 1; color: #0f172a; }
+
+/* ── Tables ─────────────────────── */
+.admin-table-card {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.admin-table-card .card-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+}
+
+.admin-table-card .card-header h5 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th {
+    background: #f8fafc;
+    padding: 12px 20px;
+    text-align: left;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-table td {
+    padding: 14px 20px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: #f8fafc; }
+
+/* ── Badges ─────────────────────── */
+.badge-male    { background:#e0f2fe; color:#0369a1; }
+.badge-female  { background:#fce7f3; color:#be185d; }
+.badge-unisex  { background:#f3e8ff; color:#6b21a8; }
+.badge-active  { background:#dcfce7; color:#166534; }
+.badge-inactive{ background:#fee2e2; color:#991b1b; }
+.status-badge  { padding: 4px 12px; border-radius: 50px; font-size: 0.78rem; font-weight: 600; }
+
+/* ── Buttons ─────────────────────── */
+.btn-admin-primary {
+    background: var(--admin-accent);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.btn-admin-primary:hover { background: var(--admin-accent-hover); color: #fff; }
+
+.btn-icon {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.btn-icon-edit   { background: #eff6ff; color: #2563eb; }
+.btn-icon-edit:hover   { background: #2563eb; color: #fff; }
+.btn-icon-delete { background: #fef2f2; color: #dc2626; }
+.btn-icon-delete:hover { background: #dc2626; color: #fff; }
+.btn-icon-view   { background: #f0fdf4; color: #16a34a; }
+.btn-icon-view:hover   { background: #16a34a; color: #fff; }
+
+/* ── Form ─────────────────────── */
+.admin-form-card {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    padding: 28px;
+}
+
+.admin-form-card label {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: #475569;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.admin-form-card .form-control,
+.admin-form-card .form-select {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-form-card .form-control:focus,
+.admin-form-card .form-select:focus {
+    border-color: var(--admin-accent);
+    box-shadow: 0 0 0 3px rgba(0,102,255,0.12);
+    outline: none;
+}
+
+/* ── Login Page ─────────────────── */
+.admin-login-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+}
